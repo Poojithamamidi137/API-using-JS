@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,tr,td,th{
+        border:1px solid black;
+        border-collapse:collapse;
+        padding:10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="myh1"></h1>
+    <button onclick="getdisplay()">Display user</button>
+    <div id="userdata">
+        </div>
+        <script>
+            var users,str;
+            function getdisplay(){
+                fetch('https://jsonplaceholder.typicode.com/users')
+                .then((result)=>result.json())
+                .then ((data)=>{
+                    users=data;
+                    console.log(users)
+        str="<table><tr><th>Sno</th><th>Name</th><th>Phone</th></tr>"
+            for (let u of users){
+                str+=`<tr><td>${u.id}</td>
+                    <td>${u.name}</td>
+                    <td>${u.phone}</td>
+                    </tr>`;
+            }    
+            str+="</table>"
+            document.getElementById("userdata").innerHTML=str;            
+            })
+        }
+        </script>
+    
+</body>
+</html>

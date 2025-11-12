@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
+    <title>Document</title>
+    <style>
+        .sucess{
+            color:green;
+
+        }
+        .danger{
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-3">
+            <h1>Login Form</h1>
+        
+                <div class="form-group">
+                    <input type="text" id="username" class="form-control" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <input type="pasword" id="password" class="form-control" placeholder="Enter password">
+                    </div>
+                    <div class="form group mt-5">
+                    <button class="mt-4 me-5" id="login" onclick="loginpage()">Login</button>
+                    <button class="ms-4" >Cancel</button>
+                    <h4 class="mt-4" id="result">Result:</h4>
+
+            
+        </div>
+    </div>
+
+    <script>
+        function loginpage(){
+            var user= document.getElementById("username").value;
+            var password=document.getElementById("password").value;
+            if(user.substring(0,3)+"123" ==password){
+                document.getElementById("result").innerHTML +="<b class='sucess'>login sucess</b>"
+            }
+            else{
+                document.getElementById("result").innerHTML +="<b class='danger'>login failed</b>"
+
+        }
+    }
+
+    </script>
+    
+</body>
+</html>

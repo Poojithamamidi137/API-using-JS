@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interest Calculator</title>
+</head>
+<body>
+  <h2>Simple Interest Calculator</h2>
+
+  <label>Principal (P): </label>
+  <input type="number" id="principal" placeholder="Enter principal"><br><br>
+
+  <label>Rate of Interest (R % per year): </label>
+  <input type="number" id="rate" placeholder="Enter rate"><br><br>
+
+  <label>Time (T in years): </label>
+  <input type="number" id="time" placeholder="Enter time"><br><br>
+
+  <button onclick="calculateSI()">Calculate</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculateSI() {
+      let P = document.getElementById("principal").value;
+      let R = document.getElementById("rate").value;
+      let T = document.getElementById("time").value;
+
+      // Formula: SI = (P × R × T) / 100
+      let SI = (P * R * T) / 100;
+
+      document.getElementById("result").innerText =
+        "Simple Interest = " + SI;
+    }
+  </script>
+</body>
+</html>

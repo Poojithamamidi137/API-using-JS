@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
+<title>Document</title>
+</head>
+<body>
+<h1 id="myh1"></h1>
+<button onclick="getCards()">Cards</button>
+<div id="userdata"></div>
+<script>
+var users, str;
+function getCards() {
+fetch("https://fakestoreapi.com/products")
+.then((result)=>result.json())
+.then((data) => {
+users = data;
+console.log(users)
+str = "<div class='container'><div class='row'>"
+for (let u of users) {
+str += `<div class='col-md-4 g-5'><div class='card h-100'><div class='card-header'><img width=250 height=300 src='${u.image}'></div>
+<div class='card-body'><h6>Title: ${u.title}</h6> <b>Descprition:</b> ${u.description}<br> <b>Price:</b> ${u.price}</div>
+<div class='card-footer text-center'><button>Buy Now</button></div></div></div>
+
+`;
+}
+str += "</div></div>"
+document.getElementById("userdata").innerHTML = str;
+})
+} 
+</script>
+</body>
+</html>
